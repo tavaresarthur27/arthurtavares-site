@@ -35,6 +35,26 @@ body.touch .btn{display:block}
 #bR{right:calc(34px + env(safe-area-inset-right,0px));bottom:calc(128px + env(safe-area-inset-bottom,0px));width:56px;height:56px;font-size:10px}
 #ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,9,18,.7);padding:16px;z-index:5;overflow-y:auto}
 #ov.hide{display:none}
+#mp{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,9,18,.85);padding:16px;z-index:5;overflow-y:auto}
+#mp.hide,#mp .hide,#board.hide{display:none}
+#mp .card{max-width:560px}
+#mp h3{margin:16px 0 6px;font-size:16px;text-align:left;display:flex;align-items:center;justify-content:space-between}
+#mp .mf{display:block;text-align:left;font-size:14px}
+#mp input,#mp select{font:15px "Trebuchet MS",system-ui,sans-serif;padding:9px;border:1px solid var(--acc);border-radius:4px;background:#0a1424;color:#e6f6ff;min-width:0}
+#mp .mf input{display:block;width:100%;margin-top:4px}
+#mp .mrow{display:flex;gap:6px}#mp .mrow input{flex:1}
+#mp button.sm{margin:0;padding:6px 12px;font-size:14px}
+#mpl,#mpp{text-align:left;max-height:34vh;overflow-y:auto}
+.mpr{display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px solid rgba(39,225,255,.2);font-size:14px}
+.mpr b{flex:1}.mpr small{opacity:.75}
+.mpr button{margin:0!important;padding:7px 14px!important;font-size:14px!important}
+#mpmsg{min-height:1.4em;color:var(--warm)}
+#feed{position:absolute;right:12px;top:110px;text-align:right;font-size:14px;line-height:1.5;text-shadow:0 0 6px #000;pointer-events:none}
+#feed div{animation:feedOut 5s ease-out forwards}
+@keyframes feedOut{0%,80%{opacity:1}100%{opacity:0}}
+#board{position:absolute;left:50%;top:18%;transform:translateX(-50%);min-width:280px;padding:12px 18px;background:rgba(6,9,18,.85);border:2px solid var(--acc);border-radius:6px;font-size:15px;pointer-events:none}
+#board table{width:100%;border-collapse:collapse}#board td,#board th{padding:4px 10px;text-align:right}#board td:first-child,#board th:first-child{text-align:left}
+#board tr.me{color:var(--acc)}
 .card{max-width:440px;width:100%;margin:auto;text-align:center;padding:26px 22px;border:2px solid var(--acc);border-radius:6px;background:rgba(10,15,28,.92)}
 .card h1{margin:0 0 10px;font-size:clamp(30px,8vw,46px);letter-spacing:.03em;color:var(--acc)}
 .card p{margin:6px 0;line-height:1.45;font-size:15px;opacity:.92}

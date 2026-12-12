@@ -19,7 +19,7 @@
     <div id="sc"><b id="score">0</b><small id="wv">Onda 1</small><small id="mn">$0</small></div>
   </div>
   <div id="cross"></div><div id="rbar"><i></i></div><div id="hm"></div><div id="dmg"></div><div id="banner"></div>
-  <div id="pick"></div>
+  <div id="pick"></div><div id="feed"></div><div id="board" class="hide"></div>
   <div id="hsb"><svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true"><!-- caveira estilizada com furo de bala na testa -->
     <defs><linearGradient id="hsBone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".55" stop-color="#e6dcc4"/><stop offset="1" stop-color="#a89878"/></linearGradient>
       <radialGradient id="hsEye"><stop offset="0" stop-color="#ff3b2f"/><stop offset=".35" stop-color="#7a0a0a"/><stop offset="1" stop-color="#120707"/></radialGradient></defs>
@@ -52,11 +52,29 @@
   <p id="op">Sobreviva às ondas de soldados inimigos. Cada onda limpa recupera vida e munição.</p>
   <p class="dk">WASD move · Shift corre · Ctrl ou C agacha · mouse mira · clique atira · espaço pula · R recarrega · botão direito mira (ou luneta na AWP) · 1 2 3 troca de arma · 4 granada (segure o clique e solte) · B loja</p>
   <p class="tc">Joystick à esquerda (empurre até o fim para correr) · arraste à direita para mirar · botões para atirar, pular, recarregar, trocar de arma, lançar granada e abrir a loja</p>
-  <button id="play">Jogar</button><button class="x hide" id="newb">Novo jogo</button><button class="x hide" id="shopb">Loja</button><button class="x hide" id="saveb">Salvar</button><button class="x hide" id="menub">Título</button><button class="x" id="camb">Modo bodycam: desligado</button>
+  <button id="play">Jogar</button><button class="x" id="mpb">Multiplayer</button><button class="x hide" id="newb">Novo jogo</button><button class="x hide" id="shopb">Loja</button><button class="x hide" id="saveb">Salvar</button><button class="x hide" id="menub">Título</button><button class="x" id="camb">Modo bodycam: desligado</button>
 </div></div>
 <a href="../../index.html#jogos" style="position:fixed;bottom:10px;left:10px;z-index:1000;padding:8px 13px;background:#111e;color:#c4f564;border:1px solid #6b7b50;border-radius:6px;font:12px system-ui;text-decoration:none" aria-label="Voltar ao portfólio de Arthur Tavares">← Portfólio</a><style>#ov.hide+a{display:none}</style>
 <div id="shop" class="hide"><div class="sh"><b>Loja</b><span id="smn"></span><span id="smsg"></span><button id="sback">Voltar</button></div><div id="sg"></div></div>
+<div id="mp" class="hide"><div class="card">
+  <h1>Multiplayer</h1>
+  <div id="mpa">
+    <label class="mf">Seu apelido <input id="mpn" maxlength="14" autocomplete="off"></label>
+    <h3>Salas abertas <button class="x sm" id="mpr">Atualizar</button></h3>
+    <div id="mpl"></div>
+    <h3>Criar sala</h3>
+    <div class="mrow"><input id="mps" maxlength="20" placeholder="Nome da sala" autocomplete="off"><select id="mpm"><option value="vs">Versus</option><option value="coop">Ondas juntos</option></select><select id="mpk"><option value="0">Arena</option><option value="1">Trincheira</option><option value="2">Casa</option></select></div>
+    <button id="mpc">Criar sala</button><button class="x" id="mpx0">Voltar</button>
+  </div>
+  <div id="mpw" class="hide">
+    <p id="mpi"></p><div id="mpp"></div>
+    <button id="mpgo">Começar</button><button class="x" id="mpx">Sair da sala</button>
+  </div>
+  <p id="mpmsg"></p>
+</div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- multiplayer: conexão direta entre navegadores (WebRTC); o servidor público do PeerJS só apresenta os jogadores -->
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <!-- addons oficiais do three.js r128 (céu e pós-processamento); se falharem, o jogo roda sem eles -->
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Sky.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
