@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Counter Force</title>
+<script>document.write('<link rel="stylesheet" href="style.css?v='+Date.now()+'">')</script>
+</head>
+<body>
+<div id="game"></div>
+
+<div id="hud">
+  <div id="scope"><i></i></div>
+  <div id="flash"></div>
+  <div id="hurt"></div>
+  <canvas id="radar" width="200" height="200"></canvas>
+  <div id="top">
+    <div class="sc ct"><b>CT</b><span id="sCT">0</span><em id="aCT"></em></div>
+    <div id="timer">1:55</div>
+    <div class="sc t"><span id="sT">0</span><b>TR</b><em id="aT"></em></div>
+  </div>
+  <div id="round"></div>
+  <div id="feed"></div>
+  <div id="xh"><i class="l"></i><i class="r"></i><i class="u"></i><i class="d"></i></div>
+  <div id="hitm">✕</div>
+  <div id="banner"></div>
+  <div id="hint"></div>
+  <div id="prog"><div id="progb"></div><span id="progt"></span></div>
+  <div id="bl"><div><small>VIDA</small><b id="hp">100</b></div><div><small>COLETE</small><b id="ar">0</b><span id="helm"></span></div></div>
+  <div id="money">$800</div>
+  <div id="br"><div id="items"></div><div id="wname"></div><div id="ammo"></div></div>
+  <div id="spec"></div>
+  <div id="toast"></div>
+</div>
+
+<div id="touch">
+  <div id="stick"><div id="knob"></div></div>
+  <button data-k="fire" class="big">FOGO</button>
+  <button data-k="jump">PULO</button>
+  <button data-k="crouch">AGACHAR</button>
+  <button data-k="reload">RECARREGAR</button>
+  <button data-k="use">USAR</button>
+  <button data-k="scope">MIRA</button>
+  <button data-k="next">ARMA</button>
+  <button data-k="buy">COMPRAR</button>
+  <button data-k="score">PLACAR</button>
+</div>
+
+<div id="menu" class="ov">
+  <div class="card">
+    <h1>COUNTER <span>FORCE</span></h1>
+    <p class="sub">5 contra 5 · bomba nos pontos A e B · primeiro a vencer 13 rodadas</p>
+    <div class="teams">
+      <button data-team="T" class="tbtn t"><b>Terroristas</b><small>Plante a C4 no ponto A ou B e proteja até explodir</small></button>
+      <button data-team="CT" class="tbtn ct"><b>Contra-terroristas</b><small>Defenda os pontos e desarme a C4</small></button>
+    </div>
+    <label class="diff">Bots <select id="diff"><option value="0">Fácil</option><option value="1" selected>Normal</option><option value="2">Difícil</option></select></label>
+    <details class="help"><summary>Controles</summary>
+      <p class="pc">WASD andar · Mouse mirar · Clique atirar · Botão direito mira/luneta · Espaço pular · C agachar · Shift andar em silêncio · R recarregar · E plantar/desarmar · B comprar · Tab placar · 1-5 ou rodinha trocar arma · Q última arma · Na granada: clique joga longe, botão direito joga perto</p>
+      <p class="mob">Joystick à esquerda para andar · arraste à direita para mirar · botões para atirar, pular, usar e comprar. Jogue com o celular deitado.</p>
+    </details>
+  </div>
+</div>
+
+<a href="../../index.html#jogos" style="position:fixed;bottom:10px;left:10px;z-index:1000;padding:8px 13px;background:#111e;color:#c4f564;border:1px solid #6b7b50;border-radius:6px;font:12px system-ui;text-decoration:none" aria-label="Voltar ao portfólio de Arthur Tavares">← Portfólio</a><style>#menu.hide+a{display:none}</style>
+<div id="pause" class="ov hide"><div class="card"><h2>Pausado</h2><button id="resume">Continuar</button><button id="quit" class="alt">Sair para o menu</button></div></div>
+
+<div id="buy" class="ov hide"><div class="card wide">
+  <div class="bhead"><h2>Comprar</h2><span id="bmoney"></span><span id="btime"></span><button id="bclose" class="alt">Fechar (B)</button></div>
+  <div id="blist"></div>
+</div></div>
+
+<div id="sb" class="ov hide"><div class="card wide"><div id="sbody"></div></div></div>
+
+<div id="end" class="ov hide"><div class="card"><h2 id="etitle"></h2><p id="escore"></p><button id="again">Voltar ao menu</button></div></div>
+
+<div id="rot">Gire o celular para jogar deitado ↻</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>document.write('<script src="game.js?v='+Date.now()+'"><\/script>')</script>
+</body>
+</html>
