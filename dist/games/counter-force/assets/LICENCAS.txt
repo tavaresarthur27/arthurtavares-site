@@ -1,0 +1,2 @@
+Origem e licença de cada asset (arquivo | autor | link | licença):
+assets/personagens/contra-terroristas/ct.glb | Mixamo (Adobe), personagem Ch15 + animações do Basic Shooter Pack | https://www.mixamo.com | licença da Mixamo: uso livre em projetos, sem redistribuir os arquivos brutos
