@@ -1,2 +1,8 @@
 Origem e licença de cada asset (arquivo | autor | link | licença):
 assets/personagens/contra-terroristas/ct.glb | Mixamo (Adobe), personagem Ch15 + animações do Basic Shooter Pack | https://www.mixamo.com | licença da Mixamo: uso livre em projetos, sem redistribuir os arquivos brutos
+assets/itens/armas/glock.glb | "Low Poly G18 Pistol Game Asset", akhalas | https://sketchfab.com/3d-models/low-poly-g18-pistol-game-asset-64a5a3d33f0e4af9b3d5821d2f0f533e | CC BY 4.0 (texturas reduzidas)
+assets/itens/armas/deagle.glb | "Desert Eagle Gun", attix84work | https://sketchfab.com/3d-models/desert-eagle-gun-1605b6c38826433fb3fe564e1d043199 | CC BY 4.0 (texturas reduzidas)
+assets/itens/armas/awp.glb | "AWP", altncaglar | https://sketchfab.com/3d-models/awp-4e5bdb0ec54144c68f0e6e47bf622483 | CC BY 4.0 (texturas reduzidas)
+assets/itens/armas/grenade.glb | "Grenade", DJMaesen | https://sketchfab.com/bumstrum | CC BY 4.0
+assets/itens/armas/ak47.glb, beretta.glb, bizon.glb | trazidos do Arena FPS pelo usuário | origem e licença NÃO registradas: confirmar antes de publicar
+assets/itens/armas/c4.glb | "C4 Explosive", _Vadim2020_ | https://sketchfab.com/3d-models/c4-explosive-617d754683114b6a8244ececbd03365e | CC BY 4.0 (texturas reduzidas)

@@ -393,12 +393,66 @@ function buildBody(a){
   const gun=new THREE.Group();gun.position.set(.05,.52,-.42);torso.add(gun);
   g.userData={legs,torso,gun};a.mesh=g;scene.add(g);setBotGun(a);
 }
-function setBotGun(a){const gun=a.mesh.userData.gun;while(gun.children.length)gun.remove(gun.children[0]);miniGun(gun,(W[a.cur]||W.knife).cat);a.gunCat=a.cur;}
+function setBotGun(a){
+  const gun=a.mesh.userData.gun;while(gun.children.length)gun.remove(gun.children[0]);a.gunCat=a.cur;
+  const M=WMDL[a.cur];
+  if(M&&M.tpl&&!M.nade){const m=M.tpl.clone();m.position.copy(M.grip).negate();if(!a.mesh.userData.rig)m.position.z-=.15;gun.add(m);return;} // a mão do boneco fica no cabo
+  miniGun(gun,(W[a.cur]||W.knife).cat);
+}
 function removeBody(a){if(a.mesh){scene.remove(a.mesh);a.mesh=null;}}
 
 // ---------- arma em primeira pessoa ----------
 const VM={};let vmCur=null;
+// ---------- modelos 3D das armas (vindos do Arena FPS) ----------
+// len: comprimento em m; back: quanto fica atrás da origem; gF/fF: posição da mão no cabo/guarda-mão (fração do comprimento)
+const WMDL={
+  ak47:{f:'ak47',len:.74,back:.34,gF:.35,fF:.62,flip:1,tint:0x3a3530},
+  bizon:{f:'bizon',len:.62,back:.3,gF:.33,fF:.6,tint:0x2a2b2d,flip:1,drop:/^pp19dc/},
+  awp:{f:'awp',len:.95,back:.36,gF:.3,fF:.55,flip:1},
+  glock:{f:'glock',len:.19,back:.12,gF:.22,pistol:1,rot:[0,PI/2,0],flip:1},
+  deagle:{f:'deagle',len:.27,back:.12,gF:.2,pistol:1,flip:1},
+  dual:{f:'beretta',len:.2,back:.12,gF:.22,pistol:1,flip:1},
+  he:{f:'grenade',nade:1},
+  c4:{f:'c4',nade:1,size:.2}
+};
+function prepWeapon(m,obj){
+  const wrap=new THREE.Group(),inner=new THREE.Group();inner.add(obj);wrap.add(inner);
+  obj.traverse(o=>{if(!o.isMesh)return;
+    if(m.tint)o.material=new THREE.MeshStandardMaterial({color:m.tint,metalness:.3,roughness:.5});
+    else [].concat(o.material).forEach(x=>{if(x.map){x.map.encoding=THREE.LinearEncoding;x.map.needsUpdate=true;}if(x.metalness!=null)x.metalness=Math.min(x.metalness,.35);x.needsUpdate=true;});});
+  if(m.nade){const b=new THREE.Box3().setFromObject(obj),sz=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),k=(m.size||.11)/Math.max(sz.x,sz.y,sz.z);
+    inner.scale.setScalar(k);inner.position.copy(c).multiplyScalar(-k);m.tpl=wrap;m.grip=new THREE.Vector3(0,-.03,.02);return;}
+  if(m.rot)inner.rotation.set(m.rot[0],m.rot[1],m.rot[2]);
+  if(m.flip)inner.rotation.y+=PI;
+  if(m.drop){const rm=[];obj.traverse(o=>{if(o.isMesh&&m.drop.test(o.name))rm.push(o);});rm.forEach(o=>o.parent.remove(o));}
+  const box=()=>{wrap.updateMatrixWorld(true);return new THREE.Box3().setFromObject(wrap);};
+  let b=box(),sz=b.getSize(new THREE.Vector3());inner.scale.multiplyScalar(m.len/sz.z);
+  b=box();sz=b.getSize(new THREE.Vector3());
+  const top=m.pistol?.047:.045;inner.position.set(-(b.min.x+b.max.x)/2,top-b.max.y,m.back-b.max.z);
+  const h=sz.y,L=m.len;
+  m.grip=new THREE.Vector3(0,top-h*(m.pistol?.62:.55),m.back-L*m.gF);
+  m.fore=m.pistol?null:new THREE.Vector3(0,top-h*.35,m.back-L*m.fF);
+  m.muzzle=new THREE.Vector3(0,top-.02,m.back-L);m.tpl=wrap;
+}
+function loadWeapons(){
+  if(!THREE.GLTFLoader||location.protocol==='file:')return;
+  const L=new THREE.GLTFLoader();
+  for(const id in WMDL)L.load('assets/itens/armas/'+WMDL[id].f+'.glb',g=>{
+    if(id==='c4')setBombModel(g.scene.clone());
+    try{prepWeapon(WMDL[id],g.scene);}catch(e){console.warn('arma 3D',id,e);return;}
+    for(const k in VM)if(k.startsWith(id+'_')){vmRoot.remove(VM[k]);delete VM[k];}
+    if(P.cur===id)showVM(id);
+    for(const a of agents)if(a.mesh&&a.cur===id)setBotGun(a);
+  },undefined,e=>console.warn('arma 3D',id,e));
+}
 function buildVM(id){
+  const M=WMDL[id];
+  if(M&&M.tpl){
+    const g=new THREE.Group(),m=M.tpl.clone(),dy=M.nade?.05:.06;m.position.y=dy;g.add(m); // modelos ficam mais baixos que as armas de blocos
+    if(id==='dual'){const m2=M.tpl.clone();m2.position.set(-.36,dy,0);g.add(m2);}
+    const v=a=>a?[a.x,a.y+dy,a.z]:null,grip=v(M.grip),fore=v(M.fore),mz=M.muzzle?v(M.muzzle):[0,dy,-.1];
+    return finishVM(g,grip,fore,mz);
+  }
   const g=new THREE.Group(),w=W[id],cat=w?w.cat:id,col=w?w.col:0x333333,dark=0x1a1a1a,wood=0x7a4a24;
   const fur=w&&w.wood?wood:dark;let mz=[0,.0,-.3],grip=[0,-.07,.05],fore=null;
   if(cat==='pistol'){box(.04,.05,.2,col,0,0,-.05,g);box(.036,.12,.05,dark,0,-.07,.05,g).rotation.x=.25;mz=[0,.01,-.16];
@@ -423,6 +477,9 @@ function buildVM(id){
     if(w.sil)box(.035,.035,.12,0x222222,0,.01,mz[2]-.05,g),mz[2]-=.12;
     fore=[0,-.05,-.22];
   }
+  return finishVM(g,grip,fore,mz);
+}
+function finishVM(g,grip,fore,mz){
   // mãos e mangas
   const sleeve=P.team==='T'?0x6e5f45:0x34465f,glove=0x262626;
   const hand=(p,side)=>{box(.06,.06,.09,glove,p[0],p[1]-.02,p[2],g);const s=box(.07,.07,.26,sleeve,p[0]+.05*side,p[1]-.07,p[2]+.15,g);s.rotation.set(.4,.3*side,0);};
@@ -434,7 +491,7 @@ function buildVM(id){
 }
 function showVM(id){
   if(vmCur)vmCur.visible=false;vmCur=null;if(!id)return;
-  const key=id+P.team;if(!VM[key])VM[key]=buildVM(id);vmCur=VM[key];vmCur.visible=true;
+  const key=id+'_'+P.team;if(!VM[key])VM[key]=buildVM(id);vmCur=VM[key];vmCur.visible=true;
 }
 function clearVMCache(){for(const k in VM){vmRoot.remove(VM[k]);}for(const k in VM)delete VM[k];vmCur=null;}
 
@@ -468,6 +525,15 @@ function makeBomb(){
   bombMesh.visible=false;scene.add(bombMesh);
 }
 makeBomb();
+// troca as caixas da C4 no chão pelo modelo 3D (~40 cm, apoiado no chão), com o LED em cima
+function setBombModel(o){
+  o.position.set(0,0,0);o.rotation.set(0,0,0);o.scale.set(1,1,1);o.updateMatrixWorld(true);
+  const b=new THREE.Box3().setFromObject(o),sz=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),k=.4/Math.max(sz.x,sz.y,sz.z);
+  o.traverse(n=>{if(n.isMesh)[].concat(n.material).forEach(x=>{if(x.map){x.map.encoding=THREE.LinearEncoding;x.map.needsUpdate=true;}x.needsUpdate=true;});});
+  o.scale.setScalar(k);o.position.set(-c.x*k,-b.min.y*k,-c.z*k);
+  for(const ch of[...bombMesh.children])if(ch!==bombLed)bombMesh.remove(ch);
+  bombMesh.add(o);bombLed.position.set(0,sz.y*k+.02,0);
+}
 
 function spawnPoints(team){const r=SPAWN[team],pts=[];for(let z=r[1];z<=r[3];z++)for(let x=r[0];x<=r[2];x++)if(!cell(x,z))pts.push({x:(x+.5)*CS,z:(z+.5)*CS});
   for(let i=pts.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pts[i],pts[j]]=[pts[j],pts[i]];}return pts;}
@@ -1235,7 +1301,7 @@ function loop(now){
   if(playing&&!paused&&R.phase!=='menu'){step(dt);updateHUD(dt);}
   render(dt);
 }
-resize();loadModels();
+resize();loadModels();loadWeapons();
 P.x=SIZE/2;P.z=SIZE*.85;P.yaw=0;
 requestAnimationFrame(loop);
 if(DEBUG)window.__g={P,R,agents,W,step,hurt,playerFire,startMatch,buy,equip,findPath,rayWorld,los,G,setSkill:i=>SK=SKILL[i],tp:(x,z)=>{P.x=x;P.z=z;},
