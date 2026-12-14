@@ -74,6 +74,14 @@ h2{margin:0 0 12px}
 .tbtn b{font-size:20px}.tbtn small{color:var(--dim);font-size:13px}
 .tbtn.t{border-color:var(--t)}.tbtn.t b{color:var(--t)}
 .tbtn.ct{border-color:var(--ct)}.tbtn.ct b{color:var(--ct)}
+.mp{margin-top:16px;padding-top:14px;border-top:1px solid #2c313c}
+.mp h3{margin:0 0 8px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);text-align:center}
+.mprow{display:flex;gap:8px;margin-bottom:8px}
+.mprow input,.mprow select{flex:1;min-width:0;background:#0e1015;color:var(--fg);border:1px solid #333;border-radius:8px;padding:8px 10px;font:inherit}
+.mpb{flex:1;padding:10px;border-radius:8px;border:1px solid #3a4150;background:#232833;color:var(--fg);font-weight:600}
+.mpb:hover{border-color:#fff5}
+.mpRoom{display:block;width:100%;text-align:left;margin-bottom:6px;padding:9px 10px;border-radius:8px;border:1px solid var(--ct);background:#0e1015;font-size:13px}
+#mpMsg{margin:4px 0 0;min-height:1em;font-size:13px;color:#ffd36b;text-align:center}
 .diff{display:block;margin:16px 0 8px;text-align:center;color:var(--dim)}
 .diff select{margin-left:8px;background:#0e1015;color:var(--fg);border:1px solid #333;border-radius:6px;padding:4px 8px;font:inherit}
 .help{color:var(--dim);font-size:13px;margin-top:8px}

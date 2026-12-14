@@ -55,6 +55,12 @@
       <button data-team="T" class="tbtn t"><b>Terroristas</b><small>Plante a C4 no ponto A ou B e proteja até explodir</small></button>
       <button data-team="CT" class="tbtn ct"><b>Contra-terroristas</b><small>Defenda os pontos e desarme a C4</small></button>
     </div>
+    <div class="mp">
+      <h3>Multiplayer</h3>
+      <div class="mprow"><input id="mpName" maxlength="14" placeholder="Seu nome" aria-label="Seu nome"><select id="mpTeam" aria-label="Time"><option value="T">Terroristas</option><option value="CT">Contra-terroristas</option></select></div>
+      <div class="mprow"><button id="mpCreate" class="mpb">Criar sala</button><button id="mpFind" class="mpb">Procurar salas</button></div>
+      <div id="mpList"></div><p id="mpMsg" aria-live="polite"></p>
+    </div>
     <label class="diff">Bots <select id="diff"><option value="0">Fácil</option><option value="1" selected>Normal</option><option value="2">Difícil</option></select></label>
     <details class="help"><summary>Controles</summary>
       <p class="pc">WASD andar · Mouse mirar · Clique atirar · Botão direito mira/luneta · Espaço pular · C agachar · Shift andar em silêncio · R recarregar · E plantar/desarmar · B comprar · Tab placar · 1-5 ou rodinha trocar arma · Q última arma · Na granada: clique joga longe, botão direito joga perto</p>
@@ -80,6 +86,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>document.write('<script src="game.js?v='+Date.now()+'"><\/script>')</script>
 </body>
 </html>
